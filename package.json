@@ -1,0 +1,63 @@
+{
+  "name": "evm-typescript",
+  "version": "0.1.0",
+  "description": "Execute, trace and inspect Ethereum bytecode with a TypeScript virtual machine.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./errors": {
+      "types": "./dist/error-catalog.d.ts",
+      "default": "./dist/error-catalog.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "evm-ts": "./dist/cli.js",
+    "evm-typescript": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "test:state": "node scripts/state-tests.mjs",
+    "verify:package": "npm run build && node scripts/verify-package.mjs",
+    "format:check": "prettier --check src test scripts README.md package.json tsconfig.json",
+    "check": "npm run format:check && npm test"
+  },
+  "dependencies": {
+    "@ethereumjs/rlp": ">=10.0.0",
+    "@noble/curves": ">=2.4.0",
+    "@noble/hashes": ">=2.0.0",
+    "@paulmillr/trusted-setups": ">=0.3.0",
+    "micro-eth-signer": ">=0.21.0"
+  },
+  "devDependencies": {
+    "@ethereumjs/common": ">=10.2.0",
+    "@ethereumjs/evm": ">=10.2.0",
+    "@ethereumjs/mpt": ">=10.2.0",
+    "@types/node": ">=22.0.0",
+    "prettier": ">=3.0.0",
+    "typescript": ">=5.8.0"
+  },
+  "keywords": [
+    "ethereum",
+    "evm",
+    "bytecode",
+    "solidity",
+    "typescript"
+  ],
+  "sideEffects": false
+}
