@@ -15,9 +15,16 @@ try {
   assert.ok(
     packed.files.every(
       (f) =>
-        f.path.startsWith('dist/') || ['README.md', 'package.json', 'LICENSE'].includes(f.path),
+        f.path.startsWith('dist/') ||
+        ['README.md', 'FEATURES.md', 'GUIDE.md', 'package.json', 'LICENSE'].includes(f.path),
     ),
   )
+  for (const name of ['README.md', 'FEATURES.md', 'GUIDE.md']) {
+    assert.ok(
+      packed.files.some((f) => f.path === name),
+      name,
+    )
+  }
   writeFileSync(join(cwd, 'package.json'), JSON.stringify({ private: true, type: 'module' }))
   run([
     npm,

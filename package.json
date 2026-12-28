@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/evm-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/evm-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/evm-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/evm-typescript/issues"
   },
@@ -33,7 +33,9 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "FEATURES.md",
+    "GUIDE.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",

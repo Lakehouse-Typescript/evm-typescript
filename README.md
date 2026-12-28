@@ -2,7 +2,7 @@
 
 Execute Ethereum bytecode in Node.js, trace each instruction and inspect gas use. Deploy a contract into an in-memory EVM to share account storage across calls.
 
-Node.js 22.15+ · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
 ## Quick start
 
