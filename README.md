@@ -1,12 +1,12 @@
-# EVM TypeScript — Ethereum Virtual Machine interpreter and instruction tracing
+# EVM TypeScript
 
-Execute Ethereum bytecode in Node.js, trace each instruction and inspect gas use. Deploy a contract into an in-memory EVM to share account storage across calls.
+Step through Ethereum bytecode in Node.js and see how much gas each instruction uses. Deploy a contract to the in-memory Ethereum Virtual Machine (EVM) to keep its storage across calls.
 
 Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
 ## Quick start
 
-From the project directory, build the interpreter and run a short program.
+From the repository root, build the interpreter and run a program that returns `42`.
 
 ```sh
 npm ci
@@ -14,12 +14,15 @@ npm run build
 node dist/cli.js run 0x602a5f5260205ff3
 ```
 
-This program stores 42 in memory and returns it as a 32-byte word. It uses 16 gas.
+The JSON uses hexadecimal values. The 32-byte `output` ends in `2a` (42), and `gasUsed` is `0x10` (16 gas).
 
-To run the same example from another project, create an archive with `npm pack`
-in this checkout. Install the filename it prints in your project, then run
-`npm exec -- evm-ts run 0x602a5f5260205ff3`. The package includes ES modules,
-TypeScript declarations and both CLI names, `evm-ts` and `evm-typescript`.
+## Use the CLI in another project
+
+1. Run `npm pack` in this checkout to create a package archive.
+2. In your project, run `npm install` with the path to that archive.
+3. Run `npm exec -- evm-ts run 0x602a5f5260205ff3` to repeat the example.
+
+The package ships ES modules and TypeScript declarations. Both `evm-ts` and `evm-typescript` start the same CLI.
 
 ## Explore the interpreter
 

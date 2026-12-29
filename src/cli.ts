@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module'
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import {
@@ -30,7 +31,11 @@ const usage = `Usage: evm-ts <command> <hex | -> [options]
   --static          Use a read-only call frame
   --trace           Write one JSON step per line to stderr
   --dump            Include final accounts in the JSON result
-  --help            Show usage
+  -h, --help        Show this help
+      --version     Print the package version
+
+Example:
+  evm-ts disasm 0x6001600201
 
 Use - to read hex from stdin. Quantities in JSON output use hex strings.`
 function json(obj: unknown) {
@@ -88,6 +93,11 @@ function loadBlock(path: string): BlockContext {
   return block
 }
 function main() {
+  if (process.argv.length === 3 && process.argv[2] === '--version') {
+    const { version } = createRequire(import.meta.url)('../package.json') as { version: string }
+    console.log(version)
+    return
+  }
   const str = { type: 'string' } as const,
     flag = { type: 'boolean' } as const
   const { values: v, positionals } = parseArgs({
@@ -179,6 +189,9 @@ function main() {
 try {
   main()
 } catch (e) {
+  if (e instanceof Error && 'code' in e && e.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
+    e.message = e.message.split('. To specify a positional argument')[0] + '\nRun evm-ts --help for usage.'
+  }
   console.error(e instanceof Error ? e.message : String(e))
   process.exitCode = 2
 }
