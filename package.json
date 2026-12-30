@@ -45,7 +45,10 @@
     "test:state": "node scripts/state-tests.mjs",
     "verify:package": "npm run build && node scripts/verify-package.mjs",
     "format:check": "prettier --check src test scripts README.md package.json tsconfig.json",
-    "check": "npm run format:check && npm test"
+    "check": "npm run format:check && npm test",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "dependencies": {
     "@ethereumjs/rlp": ">=10.0.0",
@@ -59,6 +62,7 @@
     "@ethereumjs/evm": ">=10.2.0",
     "@ethereumjs/mpt": ">=10.2.0",
     "@types/node": ">=22.0.0",
+    "oxlint": ">=1.95.0",
     "prettier": ">=3.0.0",
     "typescript": ">=5.8.0"
   },
