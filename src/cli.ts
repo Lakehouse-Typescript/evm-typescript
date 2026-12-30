@@ -12,7 +12,10 @@ import {
   type Fork,
   type Step,
 } from './index.js'
-const usage = `Usage: evm-ts <command> <hex | -> [options]
+const invokedName = process.argv[1]?.split(/[\\/]/).pop()
+const cliName = invokedName === 'evm-typescript' ? invokedName : 'evm-ts'
+
+const usage = `Usage: ${cliName} <command> <hex | -> [options]
 
   run <code>        Execute raw bytecode
   disasm <code>     Print offsets, instructions and PUSH operands
@@ -35,7 +38,7 @@ const usage = `Usage: evm-ts <command> <hex | -> [options]
       --version     Print the package version
 
 Example:
-  evm-ts disasm 0x6001600201
+  ${cliName} disasm 0x6001600201
 
 Use - to read hex from stdin. Quantities in JSON output use hex strings.`
 function json(obj: unknown) {
@@ -190,7 +193,7 @@ try {
   main()
 } catch (e) {
   if (e instanceof Error && 'code' in e && e.code === 'ERR_PARSE_ARGS_UNKNOWN_OPTION') {
-    e.message = e.message.split('. To specify a positional argument')[0] + '\nRun evm-ts --help for usage.'
+    e.message = e.message.split('. To specify a positional argument')[0] + `\nRun ${cliName} --help for usage.`
   }
   console.error(e instanceof Error ? e.message : String(e))
   process.exitCode = 2

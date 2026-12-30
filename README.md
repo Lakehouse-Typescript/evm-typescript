@@ -2,7 +2,7 @@
 
 Step through Ethereum bytecode in Node.js and see how much gas each instruction uses. Deploy a contract to the in-memory Ethereum Virtual Machine (EVM) to keep its storage across calls.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#use-the-cli-in-another-project) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
 ## Quick start
 
@@ -17,6 +17,10 @@ node dist/cli.js run 0x602a5f5260205ff3
 The JSON uses hexadecimal values. The 32-byte `output` ends in `2a` (42), and `gasUsed` is `0x10` (16 gas).
 
 ## Use the CLI in another project
+
+From the built checkout, run `node dist/cli.js --help` for commands or `node dist/cli.js --version` for the build number.
+
+Try `node dist/cli.js disasm 0x6001600201`. The first two instructions push `1` and `2` onto the stack. The final `ADD` combines them.
 
 1. Run `npm pack` in this checkout to create a package archive.
 2. In your project, run `npm install` with the path to that archive.
