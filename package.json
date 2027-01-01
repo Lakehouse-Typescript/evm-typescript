@@ -1,6 +1,7 @@
 {
   "name": "evm-typescript",
   "version": "0.1.0",
+  "license": "Apache-2.0",
   "description": "Execute, trace and inspect Ethereum bytecode with a TypeScript virtual machine.",
   "repository": {
     "type": "git",

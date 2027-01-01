@@ -2,7 +2,7 @@
 
 Step through Ethereum bytecode in Node.js and see how much gas each instruction uses. Deploy a contract to the in-memory Ethereum Virtual Machine (EVM) to keep its storage across calls.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#use-the-cli-in-another-project) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#use-the-cli-in-another-project) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs) · [Apache 2.0](LICENSE)
 
 ## Quick start
 

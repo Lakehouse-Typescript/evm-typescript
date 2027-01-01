@@ -19,7 +19,7 @@ try {
         ['README.md', 'FEATURES.md', 'GUIDE.md', 'package.json', 'LICENSE'].includes(f.path),
     ),
   )
-  for (const name of ['README.md', 'FEATURES.md', 'GUIDE.md']) {
+  for (const name of ['README.md', 'FEATURES.md', 'GUIDE.md', 'LICENSE']) {
     assert.ok(
       packed.files.some((f) => f.path === name),
       name,
