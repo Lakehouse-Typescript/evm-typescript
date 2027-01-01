@@ -1,10 +1,10 @@
 # EVM features
 
-[Quick start](README.md) · [Interpreter guide](GUIDE.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#use-the-cli-in-another-project) · [Guide](GUIDE.md)
 
 ## Trace bytecode
 
-- [Execute a program](GUIDE.md#execute-bytecode) with `runCode` and inspect the program counter, stack and remaining gas before each instruction.
+- [Execute a program](GUIDE.md#execute-bytecode) with `runCode`. Before each instruction, inspect the program counter, stack and remaining gas.
 - Use the [command line](GUIDE.md#command-line) to disassemble bytecode or write a JSON trace alongside the execution result.
 
 ## Explore contract state

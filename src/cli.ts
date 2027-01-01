@@ -35,7 +35,7 @@ const usage = `Usage: ${cliName} <command> <hex | -> [options]
   --trace           Write one JSON step per line to stderr
   --dump            Include final accounts in the JSON result
   -h, --help        Show this help
-      --version     Print the package version
+      --version     Print the installed version
 
 Example:
   ${cliName} disasm 0x6001600201

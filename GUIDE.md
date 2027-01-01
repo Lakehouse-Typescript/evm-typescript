@@ -1,6 +1,6 @@
 # Ethereum bytecode, contracts and transactions
 
-[Project overview and quick start](README.md)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#use-the-cli-in-another-project) · [Features](FEATURES.md)
 
 - [Execute bytecode](#execute-bytecode)
 - [Deploy and call a contract](#deploy-and-call-a-contract)

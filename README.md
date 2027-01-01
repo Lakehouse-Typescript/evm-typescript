@@ -6,7 +6,7 @@ Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-
 
 ## Quick start
 
-From the repository root, build the interpreter and run a program that returns `42`.
+Run a short bytecode program and check both its return value and gas usage. Build the interpreter from the repository root.
 
 ```sh
 npm ci
@@ -34,7 +34,18 @@ The package ships ES modules and TypeScript declarations. Both `evm-ts` and `evm
 
 ## Install from source
 
-From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `evm-ts` CLI.
+### Run the local CLI
+
+After `npm install` and `npm run build` in the repository root, use these commands to see the options and version for `evm-ts`.
+
+```sh
+npm run --silent cli -- --help
+npm run --silent cli -- --version
+```
+
+### Test the npm archive
+
+Pack the checkout and install the archive in a temporary project. The final command prints the version of `evm-ts` from that project.
 
 ```sh
 npm install
