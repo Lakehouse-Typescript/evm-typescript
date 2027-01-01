@@ -1,4 +1,4 @@
-import { bytes, hex, type Bytes } from './bytes.js'
+import { bytes, hex, type Bytes, type Hex } from './bytes.js'
 import type { Fork } from './types.js'
 const names = new Map<number, string>()
 function group(start: number, list: string) {
@@ -37,7 +37,14 @@ export function opcodeName(op: number, fork: Fork = 'osaka'): string {
 export function pushSize(op: number) {
   return op >= 0x60 && op <= 0x7f ? op - 0x5f : 0
 }
-export function disassemble(input: Bytes, fork: Fork = 'osaka') {
+export interface Instruction {
+  pc: number
+  opcode: number
+  name: string
+  immediate: Hex
+}
+
+export function disassemble(input: Bytes, fork: Fork = 'osaka'): Instruction[] {
   const code = bytes(input),
     instructions = []
   for (let pc = 0; pc < code.length; pc++) {

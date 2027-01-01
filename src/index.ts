@@ -39,7 +39,7 @@ export {
   type Bytes,
   type Hex,
 } from './bytes.js'
-export { disassemble, opcodeName } from './opcodes.js'
+export { disassemble, opcodeName, type Instruction } from './opcodes.js'
 export { decodeTransaction } from './transaction.js'
 export * from './types.js'
 

@@ -2,7 +2,7 @@
 
 Step through Ethereum bytecode in Node.js and see how much gas each instruction uses. Deploy a contract to the in-memory Ethereum Virtual Machine (EVM) to keep its storage across calls.
 
-Node.js 22.15+ · [Quick start](#quick-start) · [CLI](#use-the-cli-in-another-project) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
+Node.js 22.15+ · [Quick start](#quick-start) · [Install from source](#install-from-source) · [CLI](#use-the-cli-in-another-project) · [Features](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/FEATURES.md) · [Guide](https://github.com/Lakehouse-Typescript/evm-typescript/blob/main/GUIDE.md) · [Ecosystem](https://github.com/Lakehouse-Typescript/lakehouse-ecosystem-docs)
 
 ## Quick start
 
@@ -31,3 +31,15 @@ The package ships ES modules and TypeScript declarations. Both `evm-ts` and `evm
 ## Explore the interpreter
 
 [Trace the program in TypeScript](GUIDE.md#execute-bytecode) · [Deploy and call a contract](GUIDE.md#deploy-and-call-a-contract) · [Select a fork](GUIDE.md#forks-and-context) · [Development](GUIDE.md#development)
+
+## Install from source
+
+From the repository root, install this checkout in a temporary project. The last command prints the version of the installed `evm-ts` CLI.
+
+```sh
+npm install
+app=$(mktemp -d)
+npm pack --silent --pack-destination "$app"
+npm --prefix "$app" install "$app"/*.tgz
+"$app/node_modules/.bin/evm-ts" --version
+```
